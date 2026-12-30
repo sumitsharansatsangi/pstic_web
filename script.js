@@ -3,7 +3,8 @@
 const platforms = {
   android: {
     label: "Android",
-    url: "https://example.com/downloads/psticker-android.apk"
+    url: "https://play.google.com/store/apps/details?id=com.kumpali.psticker",
+    live: true
   },
   ios: {
     label: "iPhone / iPad (iOS)",
@@ -41,25 +42,30 @@ function updateDownloadPanel(platformKey) {
   if (!platform) return;
 
   document.querySelector("#download-url").textContent = platform.url;
-  document.querySelector("#download-status").textContent =
-    `This is a demo ${platform.label} URL, not a live download. Official links will be added when available.`;
+  document.querySelector(".download-url-label").textContent =
+    platform.live ? "GOOGLE PLAY LINK" : "DEMO DOWNLOAD URL — NOT A LIVE LINK";
+  document.querySelector("#store-link").hidden = !platform.live;
+  document.querySelector("#detected-copy").textContent = platformKey === detectedPlatform
+    ? `Detected ${platform.label}${platform.live ? "" : " — showing a demo URL"}`
+    : `Showing ${platform.label}${platform.live ? "" : " — demo URL"}`;
+  document.querySelector("#download-status").textContent = platform.live
+    ? "PSticker for Android is available on Google Play."
+    : `This is a demo ${platform.label} URL, not a live download. Official links will be added when available.`;
 }
 
 document.querySelector("#year").textContent = String(new Date().getFullYear());
 
 const platformSelect = document.querySelector("#platform-select");
+const detectedPlatform = detectPlatform();
 if (platformSelect) {
-  const detectedCopy = document.querySelector("#detected-copy");
-  const detectedPlatform = detectPlatform();
-
   if (detectedPlatform) {
     platformSelect.value = detectedPlatform;
-    detectedCopy.textContent = `Detected ${platforms[detectedPlatform].label} — showing a demo URL`;
-  } else {
-    detectedCopy.textContent = "Could not identify your platform — choose one below";
   }
 
   updateDownloadPanel(platformSelect.value);
+  if (!detectedPlatform) {
+    document.querySelector("#detected-copy").textContent = "Could not identify your platform — choose one below";
+  }
   platformSelect.addEventListener("change", (event) => updateDownloadPanel(event.target.value));
   document.querySelector("#copy-url").addEventListener("click", async (event) => {
     const button = event.currentTarget;
@@ -67,10 +73,12 @@ if (platformSelect) {
     try {
       await navigator.clipboard.writeText(document.querySelector("#download-url").textContent);
       button.textContent = "Copied";
-      status.textContent = "Demo URL copied. It is not a live app download.";
+      status.textContent = platforms[platformSelect.value].live
+        ? "Google Play link copied."
+        : "Demo URL copied. It is not a live app download.";
       window.setTimeout(() => { button.textContent = "Copy URL"; }, 1800);
     } catch (error) {
-      status.textContent = "Could not copy automatically. Select and copy the demo URL above.";
+      status.textContent = "Could not copy automatically. Select and copy the URL above.";
     }
   });
 }

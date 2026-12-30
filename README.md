@@ -7,8 +7,9 @@ is a product of Kumpali Private Limited.
 
 ## Before publishing
 
-- Replace the `example.com` download URLs in `script.js` with official store or
-  release URLs. The current values are deliberately non-functional examples.
+- The Android link points to Google Play. Replace the remaining `example.com`
+  URLs in `script.js` (iOS, Windows, macOS, Linux) with official store or release
+  URLs. Those values are deliberately non-functional examples.
 - Add the actual website URL to the social sharing metadata and structured data
   if a permanent custom domain or GitHub Pages URL is available.
 - Confirm the Privacy Policy and Terms & Conditions against the final app
